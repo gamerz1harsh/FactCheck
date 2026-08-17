@@ -1,0 +1,14 @@
+flowchart TD
+    A([Start]) --> B[Load FEVER claims and evidence annotations]
+    B --> C[Extract evidence page titles]
+    C --> D[Filter Wikipedia dump to title set]
+    D --> E[Parse filtered pages into sentence-level records]
+    E --> F[Tokenize sentences and build BM25 index]
+    F --> G{For each claim}
+    G --> H[Tokenize claim]
+    H --> I[Score sentences with BM25]
+    I --> J[Select top-k evidence sentences]
+    J --> K[Compare with gold evidence]
+    K --> L[Compute Recall@k and timing]
+    L --> M[Generate graphs]
+    M --> N([End])

@@ -1,0 +1,14 @@
+flowchart LR
+    A[prepare_titles.py] -->|titles.txt| B[filter_wiki.py]
+    B -->|wiki_filtered.jsonl| C[build_bm25.py]
+    C -->|bm25.pkl + meta.pkl| D[eval_recall.py]
+    D -->|recall_tradeoff.csv| E[plot_tradeoff.py]
+    D -->|results + graphs| F[ui_tradeoff.py]
+
+    subgraph Inputs
+        I1[Data/fever/*.jsonl]
+        I2[Data/wiki-pages/wiki-pages/wiki-*.jsonl]
+    end
+
+    I1 --> A
+    I2 --> B
